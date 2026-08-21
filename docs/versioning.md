@@ -7,6 +7,10 @@ The convention provides a clear git history and straightforward rollback. Each
 version corresponds to a specific release and describes the nature of changes
 compared to the previous one.
 
+Versions are computed automatically by `semantic-release` from
+[Conventional Commits](./commit-convention.md) — nobody picks or tags a version by
+hand. See the [release process](./release-process.md) for the mechanics.
+
 <a href="https://semver.org">
   <img src="https://img.shields.io/badge/SemVer%202.0.0-Read%20the%20Specification-076678?style=for-the-badge&logo=semanticrelease&logoColor=white" alt="SemVer specification" />
 </a>
@@ -80,7 +84,16 @@ Common stages:
 - `rc`: ready for release unless critical bugs are found
 - Any custom ones: `canary`, `nightly`, `preview`
 
+In this organization, the automated pipeline only cuts `-rc.N`: every merge to `dev`
+is released as a release candidate for the next `main` release (see
+[release process](./release-process.md)). `alpha` / `beta` / custom stages are valid
+SemVer and may still show up in ad-hoc or manual builds, but the pipeline itself
+does not produce them.
+
 ### Real-world scenario
+
+The table below illustrates the general SemVer pre-release lifecycle, not this
+organization's exact pipeline (which only cuts `rc` versions — see above).
 
 | Version | What happened |
 |---|---|

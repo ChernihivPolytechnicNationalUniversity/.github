@@ -99,8 +99,8 @@ only pointers plus whatever is genuinely meta (verified SHAs, gap annotations).
 ### 2.6 Deprecated surfaces
 
 - `digital-university-architecture`: obsolete, to be archived; never linked as canonical.
-- `docs/claude-code/` in npp-ui: replaced by the [agent-tooling standard](./agent-tooling.md)
-  + `.agents/skills/` layout.
+- `docs/claude-code/` in du-ui (formerly npp-ui): replaced by the
+  [agent-tooling standard](./agent-tooling.md) + `.agents/skills/` layout.
 
 ## 3. Language policy
 

@@ -28,9 +28,9 @@ Gitflow splits branches into two groups: **base** and **topic**.
 
 Base branches live forever. Changes only get in through a Pull Request.
 
-- **`main`**: production. Every merge here is tagged with a version following
-  [SemVer](./versioning.md). Changes come from `dev` (release) or from
-  `hotfix/*` (urgent fix).
+- **`main`**: production. Every merge here is automatically tagged with a version
+  following [SemVer](./versioning.md) — see the [release process](./release-process.md)
+  for the mechanics. Changes come from `dev` (release) or from `hotfix/*` (urgent fix).
 - **`dev`**: latest delivered changes for the next release. All finished
   features end up here. Default branch on GitHub.
 
@@ -93,7 +93,9 @@ contributors, except for the cases listed below.
 - Bypass: Dependabot (creates `dependabot/*` branches)
 
 **Protect release tags**
-- Only Repository Admin can create `v*` tags
+- `v*` tags are created only by the automated release workflow (`semantic-release`,
+  via `shared-actions` `gitops-prerelease.yml` / `gitops-release.yml`) — nobody pushes
+  a tag by hand anymore; see the [release process](./release-process.md)
 
 **Require CI**
 - PR will not merge until status check `Build` passes
